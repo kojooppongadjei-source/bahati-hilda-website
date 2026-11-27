@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Glory Blueprint 2027 Planner | Bahati Hilda Sabiti</title>
+<meta name="description" content="Download The Glory Blueprint 2027, a faith-filled planning workbook by Dr. Bahati Hilda Sabiti. Pray. Plan. Prosper.">
+<meta property="og:title" content="The Glory Blueprint 2027 Planner">
+<meta property="og:description" content="A faith-filled planning workbook by Dr. Bahati Hilda Sabiti. Pray. Plan. Prosper.">
+<meta property="og:image" content="https://bahatihildasabiti.com/glory-blueprint-2027/planner/cover.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F2F7F4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/glory-blueprint-2027/gb.css">
+<style>
+  .top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+  .top a.home{font-family:var(--display);font-size:1.15rem;color:var(--pine);text-decoration:none;letter-spacing:.02em}
+  main{padding:clamp(12px,3vw,40px) 0 clamp(56px,8vw,96px)}
+  .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,72px);align-items:center}
+  .cover{border-radius:var(--r-lg);overflow:hidden;box-shadow:0 30px 60px -30px rgba(11,58,44,.55);background:#fff;max-width:380px;justify-self:center;width:100%}
+  .cover img{width:100%;height:auto}
+  .kicker{font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--glory-deep);margin-bottom:.9rem;font-weight:600}
+  h1{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:1rem}
+  .lede{font-size:clamp(1.1rem,2vw,1.3rem);max-width:34ch;color:var(--sage)}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,3vw,28px);margin-top:1.6rem;max-width:520px}
+  .card h2{font-size:1.4rem;margin-bottom:.6rem}
+  .card p{color:var(--sage);font-size:1rem}
+  .card .btn{margin-top:.4rem}
+  .steps{margin:0 0 1rem;padding-left:1.2rem;color:var(--pine);font-size:1rem}
+  .steps li{margin-bottom:.35rem}
+  .price{font-family:var(--display);font-size:2rem;color:var(--pine);margin:.2rem 0 .6rem}
+  .note{font-size:.88rem;color:var(--sage);margin-top:1rem}
+  footer{padding:28px 0 calc(28px + env(safe-area-inset-bottom));color:var(--sage);font-size:.9rem;border-top:1px solid var(--line)}
+  @media (max-width:760px){.grid{grid-template-columns:1fr}.cover{max-width:260px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <a class="home" href="/">Bahati Hilda Sabiti</a>
+  <a class="btn ghost small" href="/glory-blueprint-2027/">The event</a>
+</header>
+
+<main class="wrap grid">
+  <div class="cover"><img src="/glory-blueprint-2027/planner/cover.jpg" alt="Cover of The Glory Blueprint 2027 planning workbook" width="855" height="1147"></div>
+
+  <div>
+    <p class="kicker">A faith-filled planning workbook</p>
+    <h1>The Glory Blueprint 2027</h1>
+    <p class="lede">Reflect with honesty. Plan with God. Build a year that bears fruit.</p>
+
+    <!-- Free download for participants, until 11:00 AM Kampala time, Sat 28 Nov 2026 -->
+    <div class="card" id="free">
+      <h2>Participants: download your planner</h2>
+      <ol class="steps">
+        <li>Tap the button to download the PDF (13 MB).</li>
+        <li>Open it and enter the password shared with you.</li>
+        <li>Print it or write in it with any PDF app on your phone or tablet.</li>
+      </ol>
+      <a class="btn" href="/glory-blueprint-2027/planner/The_Glory_Blueprint_2027.pdf" download>Download the planner</a>
+      <p class="note">Free download closes <b>Saturday 28 November, 11:00 AM</b> (Kampala time).</p>
+    </div>
+
+    <!-- After the deadline -->
+    <div class="card" id="paid" hidden>
+      <h2>Get your copy</h2>
+      <p class="price">UGX 100,000</p>
+      <p>Message us on WhatsApp to buy the planner. You'll receive your own personal copy and password.</p>
+      <a class="btn" href="https://wa.me/256757117117?text=Hello%2C%20I%20would%20like%20to%20buy%20The%20Glory%20Blueprint%202027%20planner." target="_blank" rel="noopener">Buy on WhatsApp</a>
+    </div>
+
+    <p class="note">© 2026 Dr. Bahati Hilda Sabiti. Each copy is licensed to its owner. Please don't share, resell or upload it to AI tools.</p>
+  </div>
+</main>
+
+<footer><div class="wrap">Pray. Plan. Prosper.</div></footer>
+
+<script>
+  // 11:00 AM Kampala (EAT, UTC+3) on Sat 28 Nov 2026
+  if (Date.now() >= Date.parse("2026-11-28T11:00:00+03:00")) {
+    document.getElementById("free").hidden = true;
+    document.getElementById("paid").hidden = false;
+  }
+</script>
+</body>
+</html>

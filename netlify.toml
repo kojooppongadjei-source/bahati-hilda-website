@@ -22,6 +22,12 @@
   to = "/glory-blueprint-2027/"
   status = 301
 
+# Short link for the Glory Blueprint planner download
+[[redirects]]
+  from = "/planner"
+  to = "/glory-blueprint-2027/planner/"
+  status = 301
+
 # Short link for promoting the new book
 [[redirects]]
   from = "/waitagain"
