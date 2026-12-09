@@ -22,6 +22,12 @@
   to = "/glory-blueprint-2027/"
   status = 301
 
+# Short link for the Hope for Life Christmas outreach
+[[redirects]]
+  from = "/hope"
+  to = "/hope-for-life/"
+  status = 301
+
 # Short link for the Glory Blueprint planner download
 [[redirects]]
   from = "/planner"

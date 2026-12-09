@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project: Hope for Life — Give Christmas | Embellish Altar · Bahati Hilda Sabiti</title>
+<meta name="description" content="This Christmas, Embellish Altar is reaching the less privileged, the elderly and orphans in Kigunga, Seeta. Give online, donate items at Media Plaza 3rd Floor, or join us on 20 December.">
+<meta property="og:title" content="Project: Hope for Life — Give Christmas. Share Compassion.">
+<meta property="og:description" content="Help Embellish Altar feed, clothe and bring Christmas to vulnerable families in Kigunga, Seeta. Give online by 19 December.">
+<meta property="og:image" content="https://bahatihildasabiti.com/hope-for-life/og.jpg">
+<meta property="og:url" content="https://bahatihildasabiti.com/hope-for-life/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF6EF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF6EF; --paper:#FFFFFF; --maroon:#6E1423; --maroon-2:#8A1D2F; --gold:#C9A24A; --gold-soft:#F1D79C;
+  --ink:#2E1016; --muted:#73585D; --line:#EADDCB; --error:#B42318;
+  --display:"Marcellus",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--maroon)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.top a.home{font-family:var(--display);font-size:1.1rem;color:var(--maroon);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 16px var(--body);padding:15px 28px;border-radius:999px;text-decoration:none;transition:background .15s}
+.btn-primary{background:var(--maroon);color:#fff}
+.btn-primary:hover{background:var(--maroon-2)}
+.btn-ghost{background:transparent;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--maroon)}
+.btn-ghost:hover{background:#F6ECDD}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:start;padding:20px 0 64px}
+.hero>div:first-child{padding-top:36px}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,7vw,84px);line-height:.98;color:var(--maroon);margin:0 0 14px}
+.tag{font-family:var(--display);font-style:italic;font-size:clamp(22px,2.6vw,28px);color:#8A5A2B;margin:0 0 18px}
+.lede{font-size:19px;color:var(--muted);max-width:32em;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.flyer{justify-self:end;width:100%;max-width:400px;border-radius:12px;box-shadow:0 30px 60px -30px rgba(110,20,35,.45)}
+.deadline{margin-top:22px;font-weight:600;color:var(--maroon)}
+
+section{padding:68px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-weight:400;color:var(--maroon);font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 14px}
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.prose p{margin:0 0 16px;max-width:60ch}
+.ways{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ways li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-weight:600}
+.ways li span{display:block;font-weight:400;color:var(--muted);font-size:15px;margin-top:4px}
+
+.give{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+form,.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.amounts button{font:700 16px var(--body);padding:14px 8px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);color:var(--ink);cursor:pointer}
+.amounts button[aria-pressed=true]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label .opt{font-weight:400;color:var(--muted)}
+input,textarea{width:100%;font:400 16px var(--body);padding:13px 14px;border:1px solid #DCCBB3;border-radius:10px;background:var(--cream);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--maroon);box-shadow:0 0 0 3px rgba(110,20,35,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:14px}
+.check input{width:auto}
+.submit{margin-top:22px;width:100%;font-size:18px}
+.msg{margin-top:14px;font-weight:600;color:var(--error);min-height:1.4em}
+.hint{font-size:14px;color:var(--muted);margin-top:10px}
+.other dt{font-size:14px;color:var(--muted);margin-top:16px}
+.other dt:first-child{margin-top:0}
+.other dd{margin:2px 0 0;font-family:var(--display);font-size:24px;color:var(--maroon)}
+.verse{background:var(--maroon);color:#fff;border-radius:18px;padding:34px;text-align:center}
+.verse p{font-family:var(--display);font-size:clamp(20px,2.4vw,26px);line-height:1.45;margin:0 0 10px}
+.verse cite{color:var(--gold-soft);font-style:normal}
+footer{padding:30px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .hero,.split,.give{grid-template-columns:1fr;gap:30px}
+  .hero>div:first-child{padding-top:0}
+  .flyer{justify-self:center;max-width:340px}
+  .ways,.row2{grid-template-columns:1fr}
+  section{padding:52px 0}
+  form,.card{padding:22px}
+}
+</style>
+</head>
+<body>
+<div class="wrap top">
+  <a class="home" href="/">Bahati Hilda Sabiti</a>
+  <a href="https://wa.me/256757117117" target="_blank" rel="noopener">+256 757 117 117</a>
+</div>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <p class="eyebrow">Embellish Altar · Project</p>
+    <h1>Hope for Life</h1>
+    <p class="tag">Give Christmas. Share Compassion.</p>
+    <p class="lede">This Christmas, the Embellish Altar family is reaching out to the less privileged, the elderly, orphans and the forgotten in <strong>Kigunga, Seeta</strong>. Together, we can become someone’s answered prayer.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#give">Give online</a>
+      <a class="btn btn-ghost" href="#join">Join us on 20 December</a>
+    </div>
+    <p class="deadline">Deadline for gifts: Saturday 19 December 2026</p>
+  </div>
+  <img class="flyer" src="/hope-for-life/flyer.jpg" width="1024" height="1280" alt="Embellish Altar Project: Hope for Life flyer. Give Christmas, share compassion. Supporting vulnerable families in Kigunga, Seeta. Donate clothing, diapers, pads, toys, soap, sugar, rice, cooking oil, wheat flour and soda. Drop-off Media Plaza 3rd Floor. Mobile Money +256 757 117 117. Merchant code 68735741. Deadline Saturday 19 December 2026.">
+</div>
+
+<section>
+  <div class="wrap split">
+    <h2>Giving Christmas. Restoring Hope. Expressing Love.</h2>
+    <div class="prose">
+      <p>I’ve been doing this as an individual, but now that I have a bigger family in the Embellish Altar, I’m inviting you to join us in this cause to put a smile on someone’s face.</p>
+      <p>This Christmas, we are putting our faith into action. In line with our ministry pillars of Compassion and Hope for Life, we will reach out to the less privileged, the elderly, the orphans, the neglected, the abandoned and the forgotten in the community of Kigunga, Seeta.</p>
+      <p>We want to feed them, clothe them, restore their dignity and give them a beautiful Christmas experience. We want them to feel seen, loved, remembered and valued.</p>
+      <p><strong>Every gift matters. Every act of kindness counts.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How you can take part</h2>
+    <ul class="ways">
+      <li>Food items and Christmas hampers<span>Sugar, rice, cooking oil, wheat flour, soda</span></li>
+      <li>Clothing, toys and shoes<span>New or gently used</span></li>
+      <li>Blankets and household essentials<span>Diapers, pads, soap and more</span></li>
+      <li>A financial gift<span>Online below, Mobile Money or merchant code</span></li>
+    </ul>
+    <p class="hint" style="font-size:16px;margin-top:18px"><strong>Drop off physical donations at Media Plaza, 3rd Floor</strong>, by Saturday 19 December.</p>
+  </div>
+</section>
+
+<section id="give">
+  <div class="wrap give">
+    <div>
+      <h2>Give online</h2>
+      <form id="form" novalidate>
+        <div class="amounts" id="amounts" role="group" aria-label="Choose an amount">
+          <button type="button" data-v="20000">20,000</button>
+          <button type="button" data-v="50000" aria-pressed="true">50,000</button>
+          <button type="button" data-v="100000">100,000</button>
+          <button type="button" data-v="250000">250,000</button>
+          <button type="button" data-v="500000">500,000</button>
+          <button type="button" data-v="">Other</button>
+        </div>
+        <label for="amount">Amount (UGX)</label>
+        <input id="amount" name="amount" inputmode="numeric" value="50,000" autocomplete="off">
+        <div class="row2">
+          <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" maxlength="80"></div>
+          <div><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="e.g. 0772 123 456"></div>
+        </div>
+        <label for="email">Email <span class="opt">(for your receipt)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email">
+        <label for="message">A word of encouragement <span class="opt">(optional)</span></label>
+        <textarea id="message" name="message" maxlength="300"></textarea>
+        <label class="check"><input type="checkbox" id="anonymous" name="anonymous"> Give anonymously</label>
+        <button class="btn btn-primary submit" type="submit" id="submit">Give UGX 50,000</button>
+        <div class="msg" id="msg" role="alert"></div>
+        <p class="hint">Pay with MTN or Airtel Mobile Money, or a card, through Flutterwave. You’ll get a thank-you receipt by email.</p>
+      </form>
+    </div>
+    <div class="card">
+      <h3 style="font-family:var(--display);font-weight:400;font-size:26px;color:var(--maroon);margin:0 0 14px">Other ways to give</h3>
+      <dl class="other">
+        <dt>Mobile Money</dt><dd><a href="tel:+256757117117" style="text-decoration:none">+256 757 117 117</a></dd>
+        <dt>Merchant code</dt><dd>68735741</dd>
+        <dt>Drop-off point</dt><dd>Media Plaza, 3rd Floor</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap split">
+    <h2>Join us in person on 20 December</h2>
+    <div class="prose">
+      <p>Come and serve with us on <strong>Sunday 20 December</strong> as we take these gifts to families in Kigunga, Seeta. Let us be intentional about spreading love, extending compassion and restoring hope this festive season.</p>
+      <p><a class="btn btn-ghost" href="https://wa.me/256757117117?text=Hello%2C%20I%27d%20like%20to%20join%20the%20Embellish%20Altar%20Hope%20for%20Life%20outreach%20on%2020%20December." target="_blank" rel="noopener">I want to volunteer</a></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="verse">
+      <p>“He that hath pity upon the poor lendeth unto the LORD; and that which he hath given will he pay him again.”</p>
+      <cite>Proverbs 19:17 (KJV)</cite>
+    </div>
+    <p style="text-align:center;font-family:var(--display);font-size:22px;color:var(--maroon);margin:28px 0 0">Put a smile on someone’s face this Christmas. Together, we are making God’s love tangible.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Embellish Altar · Project: Hope for Life · Bahati Hilda Sabiti</span>
+    <span><a href="/">bahatihildasabiti.com</a></span>
+  </div>
+</footer>
+
+<script src="https://checkout.flutterwave.com/v3.js" defer></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $('form'), amt = $('amount'), btn = $('submit'), msg = $('msg'), pills = $('amounts');
+  var num = function(){ return Math.round(Number(String(amt.value).replace(/[^\d]/g, ''))) || 0; };
+  var fmt = function(n){ return n.toLocaleString('en-US'); };
+  function label(){ var n = num(); btn.textContent = n ? 'Give UGX ' + fmt(n) : 'Give'; }
+  pills.addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    [].forEach.call(pills.children, function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    if (b.dataset.v) { amt.value = fmt(+b.dataset.v); } else { amt.value = ''; amt.focus(); }
+    label();
+  });
+  amt.addEventListener('input', function(){
+    var n = num(); amt.value = n ? fmt(n) : '';
+    [].forEach.call(pills.children, function(x){ x.setAttribute('aria-pressed', String(+x.dataset.v === n && n > 0)); });
+    label();
+  });
+  function busy(on, t){ btn.disabled = on; if (t) btn.textContent = t; else label(); }
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault(); msg.textContent = '';
+    var d = { amount: num(), name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(), message: $('message').value.trim(), anonymous: $('anonymous').checked };
+    if (d.amount < 5000) return msg.textContent = 'The smallest online gift is UGX 5,000.';
+    if (d.name.length < 2) return msg.textContent = 'Enter your name. Tick “Give anonymously” if you don’t want it shown.';
+    if (d.phone.replace(/\D/g, '').length < 9) return msg.textContent = 'Enter a valid phone number.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) return msg.textContent = 'Enter a valid email address for your receipt.';
+    if (typeof FlutterwaveCheckout !== 'function') return msg.textContent = 'The payment window didn’t load. Check your connection and try again.';
+    busy(true, 'Preparing…');
+    try {
+      var res = await fetch('/api/hope/init', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+      var s = await res.json();
+      if (!res.ok) { busy(false); return msg.textContent = s.error || 'Something went wrong. Try again.'; }
+      FlutterwaveCheckout({
+        public_key: s.public_key, tx_ref: s.tx_ref, amount: s.amount, currency: s.currency,
+        payment_options: 'mobilemoneyuganda, card', redirect_url: s.redirect_url, customer: s.customer,
+        customizations: { title: 'Project: Hope for Life', description: 'Embellish Altar Christmas outreach, Kigunga, Seeta', logo: location.origin + '/hope-for-life/og.jpg' },
+        onclose: async function(){
+          busy(true, 'Checking payment…');
+          try {
+            var v = await (await fetch('/api/hope/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tx_ref: s.tx_ref }) })).json();
+            if (v.state === 'paid' || v.state === 'pending') return location.href = s.redirect_url;
+          } catch (_) {}
+          busy(false);
+        }
+      });
+    } catch (_) { busy(false); msg.textContent = 'Couldn’t reach the server. Check your connection and try again.'; }
+  });
+})();
+</script>
+</body>
+</html>
