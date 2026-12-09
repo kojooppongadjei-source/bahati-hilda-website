@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Project: Hope for Life — Give Christmas | Embellish Altar · Bahati Hilda Sabiti</title>
-<meta name="description" content="This Christmas, Embellish Altar is reaching the less privileged, the elderly and orphans in Kigunga, Seeta. Give online, donate items at Media Plaza 3rd Floor, or join us on 20 December.">
-<meta property="og:title" content="Project: Hope for Life — Give Christmas. Share Compassion.">
-<meta property="og:description" content="Help Embellish Altar feed, clothe and bring Christmas to vulnerable families in Kigunga, Seeta. Give online by 19 December.">
+<title>Project: Hope for Life — Donate | Embellish Altar · Bahati Hilda Sabiti</title>
+<meta name="description" content="Project: Hope for Life is Embellish Altar's outreach to the less privileged, the elderly, orphans and the forgotten. Donate online with Mobile Money or card, or drop items at Media Plaza 3rd Floor.">
+<meta property="og:title" content="Project: Hope for Life — Embellish Altar">
+<meta property="og:description" content="Help Embellish Altar feed, clothe and restore dignity to vulnerable families. Donate online.">
 <meta property="og:image" content="https://bahatihildasabiti.com/hope-for-life/og.jpg">
 <meta property="og:url" content="https://bahatihildasabiti.com/hope-for-life/">
 <meta property="og:type" content="website">
@@ -47,6 +47,8 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,7vw,84px);lin
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .flyer{justify-self:end;width:100%;max-width:400px;border-radius:12px;box-shadow:0 30px 60px -30px rgba(110,20,35,.45)}
 .deadline{margin-top:22px;font-weight:600;color:var(--maroon)}
+[hidden]{display:none!important}
+.no-season .hero{grid-template-columns:1fr}
 
 section{padding:68px 0;border-top:1px solid var(--line)}
 h2{font-family:var(--display);font-weight:400;color:var(--maroon);font-size:clamp(30px,4vw,44px);line-height:1.1;margin:0 0 14px}
@@ -101,24 +103,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div>
     <p class="eyebrow">Embellish Altar · Project</p>
     <h1>Hope for Life</h1>
-    <p class="tag">Give Christmas. Share Compassion.</p>
-    <p class="lede">This Christmas, the Embellish Altar family is reaching out to the less privileged, the elderly, orphans and the forgotten in <strong>Kigunga, Seeta</strong>. Together, we can become someone’s answered prayer.</p>
+    <p class="tag" data-season>Give Christmas. Share Compassion.</p>
+    <p class="tag" data-evergreen hidden>Compassion in action. Hope restored.</p>
+    <p class="lede" data-evergreen hidden>Project: Hope for Life is how the Embellish Altar family puts faith into action: feeding, clothing and restoring dignity to the less privileged, the elderly, orphans and the forgotten. Every gift makes God’s love tangible.</p>
+    <p class="lede" data-season>This Christmas, the Embellish Altar family is reaching out to the less privileged, the elderly, orphans and the forgotten in <strong>Kigunga, Seeta</strong>. Together, we can become someone’s answered prayer.</p>
     <div class="btns">
-      <a class="btn btn-primary" href="#give">Give online</a>
-      <a class="btn btn-ghost" href="#join">Join us on 20 December</a>
+      <a class="btn btn-primary" href="#give">Donate online</a>
+      <a class="btn btn-ghost" href="#join" data-season>Join us on 20 December</a>
     </div>
-    <p class="deadline">Deadline for gifts: Saturday 19 December 2026</p>
+    <p class="deadline" data-season>Christmas outreach: gifts by Saturday 19 December 2026</p>
   </div>
-  <img class="flyer" src="/hope-for-life/flyer.jpg" width="1024" height="1280" alt="Embellish Altar Project: Hope for Life flyer. Give Christmas, share compassion. Supporting vulnerable families in Kigunga, Seeta. Donate clothing, diapers, pads, toys, soap, sugar, rice, cooking oil, wheat flour and soda. Drop-off Media Plaza 3rd Floor. Mobile Money +256 757 117 117. Merchant code 68735741. Deadline Saturday 19 December 2026.">
+  <img data-season class="flyer" src="/hope-for-life/flyer.jpg" width="1024" height="1280" alt="Embellish Altar Project: Hope for Life flyer. Give Christmas, share compassion. Supporting vulnerable families in Kigunga, Seeta. Donate clothing, diapers, pads, toys, soap, sugar, rice, cooking oil, wheat flour and soda. Drop-off Media Plaza 3rd Floor. Mobile Money +256 757 117 117. Merchant code 68735741. Deadline Saturday 19 December 2026.">
 </div>
 
 <section>
   <div class="wrap split">
-    <h2>Giving Christmas. Restoring Hope. Expressing Love.</h2>
+    <h2>Giving. Restoring Hope. Expressing Love.</h2>
     <div class="prose">
       <p>I’ve been doing this as an individual, but now that I have a bigger family in the Embellish Altar, I’m inviting you to join us in this cause to put a smile on someone’s face.</p>
-      <p>This Christmas, we are putting our faith into action. In line with our ministry pillars of Compassion and Hope for Life, we will reach out to the less privileged, the elderly, the orphans, the neglected, the abandoned and the forgotten in the community of Kigunga, Seeta.</p>
-      <p>We want to feed them, clothe them, restore their dignity and give them a beautiful Christmas experience. We want them to feel seen, loved, remembered and valued.</p>
+      <p><span data-season>This Christmas, we</span><span data-evergreen hidden>We</span> are putting our faith into action. In line with our ministry pillars of Compassion and Hope for Life, we will reach out to the less privileged, the elderly, the orphans, the neglected, the abandoned and the forgotten in the community of Kigunga, Seeta.</p>
+      <p>We want to feed them, clothe them, restore their dignity<span data-season> and give them a beautiful Christmas experience</span>. We want them to feel seen, loved, remembered and valued.</p>
       <p><strong>Every gift matters. Every act of kindness counts.</strong></p>
     </div>
   </div>
@@ -133,14 +137,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <li>Blankets and household essentials<span>Diapers, pads, soap and more</span></li>
       <li>A financial gift<span>Online below, Mobile Money or merchant code</span></li>
     </ul>
-    <p class="hint" style="font-size:16px;margin-top:18px"><strong>Drop off physical donations at Media Plaza, 3rd Floor</strong>, by Saturday 19 December.</p>
+    <p class="hint" style="font-size:16px;margin-top:18px"><strong>Drop off physical donations at Media Plaza, 3rd Floor</strong><span data-season>, by Saturday 19 December for the Christmas outreach</span>.</p>
   </div>
 </section>
 
 <section id="give">
   <div class="wrap give">
     <div>
-      <h2>Give online</h2>
+      <h2>Donate online</h2>
       <form id="form" novalidate>
         <div class="amounts" id="amounts" role="group" aria-label="Choose an amount">
           <button type="button" data-v="20000">20,000</button>
@@ -163,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
         <label class="check"><input type="checkbox" id="anonymous" name="anonymous"> Give anonymously</label>
         <button class="btn btn-primary submit" type="submit" id="submit">Give UGX 50,000</button>
         <div class="msg" id="msg" role="alert"></div>
-        <p class="hint">Pay with MTN or Airtel Mobile Money, or a card, through Flutterwave. You’ll get a thank-you receipt by email.</p>
+        <p class="hint">Pay with MTN or Airtel Mobile Money, or a card, through Flutterwave. You’ll get a thank-you receipt by email. Giving a tithe or offering instead? <a href="/give/">Go to Embellish Altar giving</a>.</p>
       </form>
     </div>
     <div class="card">
@@ -177,7 +181,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </section>
 
-<section id="join">
+<section id="join" data-season>
   <div class="wrap split">
     <h2>Join us in person on 20 December</h2>
     <div class="prose">
@@ -193,7 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <p>“He that hath pity upon the poor lendeth unto the LORD; and that which he hath given will he pay him again.”</p>
       <cite>Proverbs 19:17 (KJV)</cite>
     </div>
-    <p style="text-align:center;font-family:var(--display);font-size:22px;color:var(--maroon);margin:28px 0 0">Put a smile on someone’s face this Christmas. Together, we are making God’s love tangible.</p>
+    <p style="text-align:center;font-family:var(--display);font-size:22px;color:var(--maroon);margin:28px 0 0">Put a smile on someone’s face<span data-season> this Christmas</span>. Together, we are making God’s love tangible.</p>
   </div>
 </section>
 </main>
@@ -205,6 +209,15 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </footer>
 
+<script>
+// Christmas 2026 outreach blocks hide themselves after the outreach day; the evergreen ones show instead.
+(function(){
+  var over = Date.now() > Date.parse('2026-12-20T23:59:00+03:00');
+  document.querySelectorAll('[data-season]').forEach(function(el){ el.hidden = over; });
+  document.querySelectorAll('[data-evergreen]').forEach(function(el){ el.hidden = !over; });
+  if (over) document.documentElement.classList.add('no-season');
+})();
+</script>
 <script src="https://checkout.flutterwave.com/v3.js" defer></script>
 <script>
 (function(){
@@ -228,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
   form.addEventListener('submit', async function(e){
     e.preventDefault(); msg.textContent = '';
-    var d = { amount: num(), name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(), message: $('message').value.trim(), anonymous: $('anonymous').checked };
+    var d = { fund: 'hope-for-life', amount: num(), name: $('name').value.trim(), phone: $('phone').value.trim(), email: $('email').value.trim(), message: $('message').value.trim(), anonymous: $('anonymous').checked };
     if (d.amount < 5000) return msg.textContent = 'The smallest online gift is UGX 5,000.';
     if (d.name.length < 2) return msg.textContent = 'Enter your name. Tick “Give anonymously” if you don’t want it shown.';
     if (d.phone.replace(/\D/g, '').length < 9) return msg.textContent = 'Enter a valid phone number.';

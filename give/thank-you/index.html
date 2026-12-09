@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Thank you — Project: Hope for Life</title>
+<title>Thank you — Embellish Altar</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#FBF6EF;--maroon:#6E1423;--gold:#C9A24A;--ink:#2E1016;--muted:#73585D;--line:#EADDCB}
@@ -28,19 +28,25 @@ blockquote{font-family:Marcellus,Georgia,serif;font-size:18px;color:#8A5A2B;marg
 (async function(){
   var card = document.getElementById('card');
   var ref = new URLSearchParams(location.search).get('ref') || '';
-  var share = 'https://wa.me/?text=' + encodeURIComponent('I just gave to Embellish Altar’s Project: Hope for Life, bringing Christmas to vulnerable families in Kigunga, Seeta. Join me: https://bahatihildasabiti.com/hope-for-life/');
+  var VERSES = {
+    tithe: '“Bring ye all the tithes into the storehouse…”<br><small>Malachi 3:10 (KJV)</small>',
+    offering: '“God loveth a cheerful giver.”<br><small>2 Corinthians 9:7 (KJV)</small>',
+    thanksgiving: '“Enter into his gates with thanksgiving, and into his courts with praise.”<br><small>Psalm 100:4 (KJV)</small>',
+    'hope-for-life': '“He that hath pity upon the poor lendeth unto the LORD.”<br><small>Proverbs 19:17 (KJV)</small>'
+  };
+  var share = 'https://wa.me/?text=' + encodeURIComponent('I just gave to Embellish Altar’s Project: Hope for Life, bringing food, clothing and hope to vulnerable families. Join me: https://bahatihildasabiti.com/hope-for-life/');
   function show(html){ card.innerHTML = html; }
   for (var i = 0; i < 10; i++) {
     var v = {};
     try { v = await (await fetch('/api/hope/verify', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ tx_ref: ref }) })).json(); } catch (_) {}
     if (v.state === 'paid') {
       return show('<h1>Thank you' + (v.name ? ', ' + v.name.split(' ')[0].replace(/[<>&]/g, '') : '') + '!</h1><div class="amt">UGX ' + Number(v.amount).toLocaleString('en-US') + '</div>' +
-        '<p>Your gift to Project: Hope for Life has been received. A receipt is on its way to your email.</p>' +
-        '<blockquote>“He that hath pity upon the poor lendeth unto the LORD.”<br><small>Proverbs 19:17 (KJV)</small></blockquote>' +
-        '<a class="btn" href="' + share + '" target="_blank" rel="noopener">Invite a friend to give</a><a class="btn ghost" href="/hope-for-life/">Back</a>');
+        '<p>Your ' + (v.fund && v.fund !== 'hope-for-life' ? v.fundLabel.toLowerCase() + ' to Embellish Altar' : 'gift to Project: Hope for Life') + ' has been received. A receipt is on its way to your email.</p>' +
+        '<blockquote>' + (VERSES[v.fund] || VERSES['hope-for-life']) + '</blockquote>' +
+        (v.fund === 'hope-for-life' || !v.fund ? '<a class="btn" href="' + share + '" target="_blank" rel="noopener">Invite a friend to give</a><a class="btn ghost" href="/hope-for-life/">Back</a>' : '<a class="btn" href="/">Back to the website</a>'));
     }
     if (v.state === 'failed') {
-      return show('<h1>Payment not completed</h1><p class="muted">Your gift didn’t go through and no money was taken for it. You can try again, or give by Mobile Money on +256 757 117 117 (merchant code 68735741).</p><a class="btn" href="/hope-for-life/#give">Try again</a>');
+      return show('<h1>Payment not completed</h1><p class="muted">Your gift didn’t go through and no money was taken for it. You can try again, or give by Mobile Money on +256 757 117 117 (merchant code 68735741).</p><a class="btn" href="/give/">Try again</a>');
     }
     await new Promise(function(r){ setTimeout(r, i < 4 ? 3000 : 6000); });
   }

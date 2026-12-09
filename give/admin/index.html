@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Hope for Life — gifts</title>
+<title>Embellish Altar giving — admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--cream:#FBF6EF;--maroon:#6E1423;--ink:#2E1016;--muted:#73585D;--line:#EADDCB;--red:#B42318}
@@ -18,7 +18,9 @@ button.ghost{background:#fff;color:var(--maroon);box-shadow:inset 0 0 0 1.5px va
 input{font:inherit;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
 .login{max-width:360px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
 .login input{width:100%;margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0}
+.stat.on{outline:2px solid var(--maroon)}
+.stat[data-f]{cursor:pointer}
 .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
 .stat b{display:block;font-size:28px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
@@ -30,12 +32,12 @@ td.n{text-align:right;white-space:nowrap}
 .small{font-size:13px}
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
 .paid{background:#E4F0E7;color:#1E6B2E}.pending{background:#FFF1CC;color:#7A5A00}.failed{background:#F8E1DE;color:var(--red)}
-@media(max-width:700px){.stats{grid-template-columns:1fr}}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <div class="login" id="login">
-  <h1>Hope for Life</h1>
+  <h1>Embellish Altar giving</h1>
   <p class="muted">Enter the site admin password.</p>
   <input type="password" id="key" placeholder="Password" autocomplete="current-password">
   <button id="go" style="width:100%">Open gifts</button>
@@ -43,19 +45,19 @@ td.n{text-align:right;white-space:nowrap}
 </div>
 <div class="wrap" id="app" hidden>
   <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center">
-    <div><h1>Project: Hope for Life — online gifts</h1><span class="muted">Embellish Altar · Christmas 2026 · Kigunga, Seeta</span></div>
+    <div><h1>Embellish Altar — online giving</h1><span class="muted">Tithe · Offering · Thanksgiving · Hope for Life</span></div>
     <div class="tools"><button class="ghost" id="csv">Download CSV</button><button class="ghost" id="refresh">Refresh</button></div>
   </div>
   <div class="stats" id="stats"></div>
   <div class="tools"><label class="small"><input type="checkbox" id="all"> Show unfinished payments</label></div>
   <div class="tablewrap"><table>
-    <thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Email</th><th>Amount (UGX)</th><th>Paid by</th><th>Message</th><th>Status</th></tr></thead>
+    <thead><tr><th>Date</th><th>Fund</th><th>Name</th><th>Phone</th><th>Email</th><th>Amount (UGX)</th><th>Paid by</th><th>Message</th><th>Status</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
 </div>
 <script>
 (function(){
-  var KEY = sessionStorage.getItem('hopeKey') || '', data = null;
+  var KEY = sessionStorage.getItem('hopeKey') || '', data = null, filter = '';
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function load(){
@@ -64,22 +66,25 @@ td.n{text-align:right;white-space:nowrap}
   }
   function render(){
     var t = data.totals;
-    $('stats').innerHTML = [['Gifts received', t.gifts], ['Total raised', 'UGX ' + t.raised.toLocaleString('en-US')], ['Average gift', t.gifts ? 'UGX ' + Math.round(t.raised / t.gifts).toLocaleString('en-US') : '—']]
-      .map(function(s){ return '<div class="stat"><span class="muted small">' + s[0] + '</span><b>' + s[1] + '</b></div>'; }).join('');
+    var cards = [['', 'All giving', t.raised, t.gifts]].concat(Object.keys(data.byFund).map(function(k){ var f = data.byFund[k]; return [k, f.label, f.raised, f.gifts]; }));
+    $('stats').innerHTML = cards.map(function(c){
+      return '<div class="stat' + (filter === c[0] ? ' on' : '') + '" data-f="' + c[0] + '" title="Show only this"><span class="muted small">' + c[1] + ' · ' + c[3] + ' gift' + (c[3] === 1 ? '' : 's') + '</span><b>UGX ' + c[2].toLocaleString('en-US') + '</b></div>';
+    }).join('');
     var all = $('all').checked;
-    $('rows').innerHTML = data.gifts.filter(function(g){ return all || g.status === 'paid'; }).map(function(g){
-      return '<tr><td class="small">' + new Date(g.paid_at || g.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) + '</td><td>' + esc(g.name) + (g.anonymous ? ' <span class="small muted">(anonymous)</span>' : '') +
+    $('rows').innerHTML = data.gifts.filter(function(g){ return (all || g.status === 'paid') && (!filter || g.fund === filter); }).map(function(g){
+      return '<tr><td class="small">' + new Date(g.paid_at || g.created_at).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) + '</td><td><b>' + esc(g.fundLabel) + '</b></td><td>' + esc(g.name) + (g.anonymous ? ' <span class="small muted">(anonymous)</span>' : '') +
         '</td><td>' + esc(g.phone) + '</td><td class="small">' + esc(g.email) + '</td><td class="n"><b>' + Number(g.amount).toLocaleString('en-US') + '</b></td><td class="small">' + esc(g.payment_type || '') +
         '</td><td class="small">' + esc(g.message) + '</td><td><span class="pill ' + esc(g.status) + '">' + esc(g.status) + '</span></td></tr>';
-    }).join('') || '<tr><td colspan="8" class="muted">No gifts yet.</td></tr>';
+    }).join('') || '<tr><td colspan="9" class="muted">No gifts yet.</td></tr>';
   }
   $('go').onclick = function(){ KEY = $('key').value; load().then(function(){ sessionStorage.setItem('hopeKey', KEY); }).catch(function(e){ $('lerr').textContent = e.message; }); };
   $('key').onkeydown = function(e){ if (e.key === 'Enter') $('go').click(); };
   $('refresh').onclick = load; $('all').onchange = render;
+  $('stats').onclick = function(e){ var c = e.target.closest('[data-f]'); if (!c) return; filter = c.getAttribute('data-f'); render(); };
   $('csv').onclick = function(){
-    var cols = ['created_at', 'paid_at', 'name', 'anonymous', 'phone', 'email', 'amount', 'currency', 'payment_type', 'message', 'status', 'tx_ref'];
+    var cols = ['created_at', 'paid_at', 'fundLabel', 'name', 'anonymous', 'phone', 'email', 'amount', 'currency', 'payment_type', 'message', 'status', 'tx_ref'];
     var lines = [cols.join(',')].concat(data.gifts.map(function(g){ return cols.map(function(c){ return '"' + String(g[c] == null ? '' : g[c]).replace(/"/g, '""') + '"'; }).join(','); }));
-    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = 'hope-for-life-gifts.csv'; a.click();
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = 'embellish-altar-giving.csv'; a.click();
   };
   if (KEY) load().catch(function(){ sessionStorage.removeItem('hopeKey'); });
 })();

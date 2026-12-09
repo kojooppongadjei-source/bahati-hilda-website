@@ -22,7 +22,38 @@
   to = "/glory-blueprint-2027/"
   status = 301
 
-# Short link for the Hope for Life Christmas outreach
+# Embellish Altar giving: short links
+[[redirects]]
+  from = "/tithe"
+  to = "/give/?fund=tithe"
+  status = 301
+
+[[redirects]]
+  from = "/offering"
+  to = "/give/?fund=offering"
+  status = 301
+
+[[redirects]]
+  from = "/thanksgiving"
+  to = "/give/?fund=thanksgiving"
+  status = 301
+
+[[redirects]]
+  from = "/donate"
+  to = "/give/"
+  status = 301
+
+[[redirects]]
+  from = "/hope-for-life/thank-you/*"
+  to = "/give/thank-you/"
+  status = 301
+
+[[redirects]]
+  from = "/hope-for-life/admin/*"
+  to = "/give/admin/"
+  status = 301
+
+# Short link for the Hope for Life outreach
 [[redirects]]
   from = "/hope"
   to = "/hope-for-life/"
