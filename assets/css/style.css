@@ -111,7 +111,8 @@ button{font-family:inherit;cursor:pointer;}
 }
 .nav-give:hover{background:var(--gold);color:var(--ink);}
 @media (min-width:1400px){.nav-give{margin-left:0;}}
-@media (max-width:480px){.nav-give{padding:8px 12px;font-size:12px;margin-right:4px;}}
+@media (max-width:480px){.nav-give{padding:6px 9px;font-size:11px;letter-spacing:.02em;margin-right:2px;}.cart-btn{padding:6px;}.mobile-toggle{padding:6px;}}
+@media (max-width:380px){.brand{font-size:13.5px;gap:6px;}.brand img{width:28px;height:28px;}}
 
 .cart-btn{
   position:relative;background:none;border:none;padding:8px;
